@@ -1,0 +1,23 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1 class="form-title">{{ InputJSON.title }}</h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dynamic-form">
+    <div class="form-fields">
+      @for (field of InputJSON.fields; track field.name) {
+        @if (showField(field)) {
+        <div class="field-wrapper">
+          <app-dynamic-field [field]="field" [form]="form"></app-dynamic-field>
+        </div>
+        }
+      }
+    </div>
+
+    <div class="form-actions">
+      <button mat-button color="primary" type="submit" class="submit-button">
+        Submit Form
+      </button>
+    </div>
+  </form>
+</div>

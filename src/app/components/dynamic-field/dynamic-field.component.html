@@ -1,0 +1,97 @@
+@if (field && form) {
+  <div class="field-container" [formGroup]="form">
+    <div class="field-header">
+      <label class="field-label">
+        {{ field.label }}
+        @if (field.required) {
+          <span class="required-indicator">*</span>
+        }
+      </label>
+      @if (field.placeholder) {
+        <p class="field-hint">{{ field.placeholder }}</p>
+      }
+    </div>
+
+    <div class="field-input">
+      @switch (field.type) {
+        @case ('textarea') {
+          <mat-form-field appearance="outline" class="full-width">
+            <textarea
+              matInput
+              rows="4"
+              [placeholder]="field.placeholder || ''"
+              [formControlName]="field.name"
+              class="field-textarea">
+            </textarea>
+            @if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+              <mat-error>{{ getErrorMessage(field.name) }}</mat-error>
+            }
+          </mat-form-field>
+        }
+        @case ('date') {
+          <mat-form-field appearance="outline" class="full-width">
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [placeholder]="field.placeholder || ''"
+              (click)="picker.open()"
+              [formControlName]="field.name"
+              [readonly]="true"
+              class="field-input-date"/>
+            <mat-datepicker-toggle matIconButton matSuffix [for]="picker">
+              <mat-icon matDatepickerToggleIcon>calendar_today</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+              <mat-error>{{ getErrorMessage(field.name) }}</mat-error>
+            }
+          </mat-form-field>
+        }
+        @case ('dropdown') {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select [formControlName]="field.name" class="field-select">
+              @for (opt of field.options ?? []; track opt) {
+                <mat-option [value]="opt" class="field-option">{{ opt }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+              <mat-error>{{ getErrorMessage(field.name) }}</mat-error>
+            }
+          </mat-form-field>
+        }
+        @case ('multiselect') {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select multiple [formControlName]="field.name" class="field-select">
+              @for (opt of field.options ?? []; track opt) {
+                <mat-option [value]="opt" class="field-option">{{ opt }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+              <mat-error>{{ getErrorMessage(field.name) }}</mat-error>
+            }
+          </mat-form-field>
+        }
+        @case ('checkbox') {
+          <div class="checkbox-container">
+            <mat-checkbox [formControlName]="field.name" class="field-checkbox">
+              {{ field.label }}
+            </mat-checkbox>
+          </div>
+        }
+        @default {
+          <mat-form-field appearance="outline" class="full-width">
+            <input
+              matInput
+              type="text"
+              [placeholder]="field.placeholder || ''"
+              [formControlName]="field.name"
+              class="field-input-text"/>
+            @if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+              <mat-error>{{ getErrorMessage(field.name) }}</mat-error>
+            }
+          </mat-form-field>
+        }
+      }
+    </div>
+  </div>
+}

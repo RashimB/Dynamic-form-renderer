@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="input-section">
+    <h2>Form JSON Input</h2>
+    <div class="button-group">
+      <button (click)="loadDefaultSchema()" class="btn btn-secondary">
+        Load Sample 1 (default)
+      </button>
+      <button (click)="loadSample2()" class="btn btn-secondary">
+        Load Sample 2
+      </button>
+      <button (click)="loadSample3()" class="btn btn-secondary">
+        Load Sample 3
+      </button>
+    </div>
+    <textarea
+      [(ngModel)]="inputSchema"
+      (input)="parseSchema()"
+      placeholder="Enter your form schema JSON here..."
+      rows="20"
+      cols="50">
+    </textarea>
+    @if (parseError) {
+      <div class="error-message">
+        {{ parseError }}
+      </div>
+    }
+  </div>
+
+  <div class="form-section">
+    <h2>Rendered Form</h2>
+    @if (parsedSchema && !parseError) {
+      <app-dynamic-form
+        [InputJSON]="parsedSchema"
+        (submitted)="onSubmit($event)">
+      </app-dynamic-form>
+    }
+    @if (!parsedSchema && !parseError) {
+      <div class="placeholder">
+        Enter a valid JSON schema above to see the rendered form
+      </div>
+    }
+
+  </div>
+  @if (showSubmissionResult && submittedData) {
+    <div class="submission-result">
+      <div class="result-header">
+        <h3>Form Submission Result</h3>
+        <button (click)="clearSubmissionResult()" class="clear-button">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="result-content">
+        <pre class="json-output">{{ submittedData | json }}</pre>
+      </div>
+    </div>
+  }
+</div>
